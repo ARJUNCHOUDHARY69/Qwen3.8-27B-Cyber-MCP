@@ -212,7 +212,7 @@ Understanding the exact **4-hop chain** makes debugging effortless and eliminate
 # Terminal 1 — Start Kali Tools REST API Server (port 5000)
 cd kali-server
 python3 -m venv venv && source venv/bin/activate
-pip install flask requests
+pip install -r ../requirements.kali.txt
 sudo ./venv/bin/python kali_server.py --port 5000
 ```
 
@@ -220,7 +220,7 @@ sudo ./venv/bin/python kali_server.py --port 5000
 # Terminal 2 — Start MCPO OpenAPI Proxy (port 8000 -> always points to 127.0.0.1:5000!)
 cd mcp-server
 python3 -m venv venv && source venv/bin/activate
-pip install mcp requests mcpo
+pip install -r ../requirements.mcp.txt mcpo
 mcpo --port 8000 -- \
   $(pwd)/venv/bin/python $(pwd)/mcp_server.py \
   --server http://127.0.0.1:5000/
@@ -273,7 +273,9 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 | [`prompts/`](./prompts/) | Production [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & MCP-active [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
 | [`benchmarks/`](./benchmarks/) | Reproducible 1,000-Q official evaluation script, PNG chart generators & 14-paper [`VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) |
 | [`hf_space/`](./hf_space/) | Deployable Gradio Web Chat UI for Hugging Face Spaces |
-| [`docs/`](./docs/) | Kali MCP architecture, tool reference, streaming docs, WSL networking & upstream MIT license |
+| [`tests/`](./tests/) | Dockerized test environment & `pytest` suite for `kali-server` modules |
+| [`docs/`](./docs/) | Kali MCP architecture, usage guide, tool reference, streaming docs, WSL networking & upstream MIT license |
+| `requirements*.txt` | Exact Python dependencies (`requirements.kali.txt`, `requirements.mcp.txt`, `requirements.txt`) |
 | [`assets/`](./assets/) | 10 dark/light auto-switching visual PNGs (hero banner, architecture diagram, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
