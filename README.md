@@ -70,11 +70,24 @@ flowchart LR
 
 | Stage | Hardware | Specs | Key Result |
 | :--- | :--- | :--- | :--- |
-| **1. QLoRA Training** | **NVIDIA A100-SXM4-80GB** | 80 GB VRAM · 167 GB RAM | ~500 steps (~1.8h), merged to `50.97 GB` BF16 (`12/12` shards) |
+| **1. QLoRA Training** | **NVIDIA A100-SXM4-80GB** | 80 GB VRAM · 167 GB RAM | `116.7M / 27.47B` (`0.42%`) trained · 500 steps (~51 min) → `50.97 GB` BF16 |
 | **2. 4-Bit Prototyping** | **NVIDIA L4** | 24 GB VRAM (1 GPU) | Single-GPU 4-bit inference & Gradio testing (`0` CPU offload) |
 | **3. 1,000-Q Eval** | **Free Kaggle `2× T4`** | 30 GB VRAM · 30 GB RAM | 2-disk split, Peak `[8.27, 9.37] GB`, 64.75 min (**$0**) |
 | **4. GGUF Build** | **Free Kaggle CPU** | 4 vCPU · 30 GB RAM | `llama.cpp --remote` (`0 GB` cached) → `15.59 GiB Q4_K_M` |
 | **5. Live Cloud MCP** | **Free Kaggle `2× T4`** | 30 GB VRAM · `llama-server` | ~90s boot · **~16–25 tok/s** · **32K ctx** (`~9.8 GB/T4`, **$0/hr**) |
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/training_qlora_a100.png" alt="A100-80GB QLoRA Training Run Log" width="100%"/>
+      <br/><sub><b>A100-80GB QLoRA Run:</b> 116.7M / 27.47B (0.42%) · 500 steps (~51 min) · Loss 1.42 → 0.87+</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/kl_refusal_tradeoff.png" alt="Refusal vs KL-Divergence Pareto Evaluation Log" width="100%"/>
+      <br/><sub><b>Alignment Diagnostics:</b> Refusal-rate vs. KL-divergence Pareto tradeoff log</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -166,7 +179,7 @@ mcpo --port 8000 -- $(pwd)/venv/bin/python $(pwd)/mcp_server.py --server http://
 | [`prompts/`](./prompts/) | [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
 | [`benchmarks/`](./benchmarks/) | 1,000-Q eval script, PNG chart generators & [`VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) |
 | [`hf_space/`](./hf_space/) | Deployable Gradio Web UI for Hugging Face Spaces |
-| [`assets/`](./assets/) | 7 PNGs (HF screenshot + dark/light hardware, benchmark & SOTA dashboards) |
+| [`assets/`](./assets/) | 9 PNGs (HF screenshot, A100 training & KL diagnostic logs + dark/light hardware, benchmark & SOTA dashboards) |
 
 ---
 
