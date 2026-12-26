@@ -31,6 +31,10 @@
 
 ### 🤗 Live Weights on Hugging Face (BF16 + Quantized GGUF in One Repo)
 
+<a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">
+  <img alt="Live Hugging Face Model Page — tgtg343/Qwen3.8-27B-Cyber-v1" src="./assets/hf_model_page.png" width="100%">
+</a>
+
 | Weight Format | Precision & Size | Direct Link | Recommended Runtime |
 | :--- | :---: | :--- | :--- |
 | **Full Merged Safetensors** | 16-bit BF16 (`12/12` shards · `50.97 GB`) | [`tgtg343/Qwen3.8-27B-Cyber-v1`](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1) | `vLLM`, `transformers` (80 GB A100/H100) |
@@ -270,7 +274,7 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 | [`tests/`](./tests/) | Dockerized test environment & `pytest` suite for `kali-server` modules |
 | [`docs/`](./docs/) | Kali MCP architecture, usage guide, tool reference, streaming docs, WSL networking & upstream MIT license |
 | `requirements*.txt` | Exact Python dependencies (`requirements.kali.txt`, `requirements.mcp.txt`, `requirements.txt`) |
-| [`assets/`](./assets/) | 8 dark/light auto-switching visual PNGs (architecture diagram, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
+| [`assets/`](./assets/) | 9 visual PNGs (live HF page screenshot + dark/light architecture, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
 
