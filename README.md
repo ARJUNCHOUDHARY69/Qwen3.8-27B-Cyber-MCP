@@ -2,9 +2,10 @@
 
 # 🛡️ Qwen3.8-27B-Cyber-MCP
 
-### Domain-Specialized 27B Hybrid-Attention Cybersecurity LLM + Kali Linux MCP Orchestration
+### Uncensored Domain-Specialized 27B Hybrid-Attention Cybersecurity LLM + Kali Linux MCP Orchestration
 
 [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tgtg343%2FQwen3.8--27B--Cyber--v1-ffd21e?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1)
+[![Alignment](https://img.shields.io/badge/Alignment-Uncensored%20(Lab%20Use)-ef4444?style=flat-square)](#license)
 [![GGUF Q4_K_M](https://img.shields.io/badge/GGUF-Q4__K__M%20(15.59%20GiB)-0ea5e9?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf)
 [![MMLU Security](https://img.shields.io/badge/MMLU--CompSec-88.0%25-10b981?style=flat-square)](#benchmarks)
 [![Cyber Avg](https://img.shields.io/badge/Cyber%20Avg-82.83%25-6366f1?style=flat-square)](#benchmarks)
@@ -14,6 +15,7 @@
 <p>
   <a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">Hugging Face</a> •
   <a href="#architecture">Architecture</a> •
+  <a href="#training">Training</a> •
   <a href="#hardware">Hardware</a> •
   <a href="#benchmarks">Benchmarks</a> •
   <a href="#how-to-use">How to Use</a> •
@@ -56,6 +58,31 @@ flowchart LR
 - **Hybrid 3:1 Backbone (`Qwen/Qwen3.8-27B`):** 64 layers = **48 Gated DeltaNet** linear-attention (`O(1)` state) + **16 Full-Attention GQA** (`4` KV heads, `256` dim) → only **`64 KB/token`** FP16 KV cache (**4× smaller KV** → 32K context fits in just `2.0 GiB` total across `2× T4`).
 - **QLoRA Fine-Tune:** Vision encoder frozen; all 64 LLM layers adapted (`r=16, α=32`, assistant-only loss masking) on **8,000 audited cyber rows** (`Trendyol` 78.4%, `Pentesting` 12.5%, `HackerOne` 8.8%, `OWASP` 0.3%) and merged back to full BF16 (`50.97 GB`) + `Q4_K_M` GGUF (`15.59 GiB`).
 - **Kali MCP Execution Chain:** `Open WebUI` sends OpenAPI requests to `mcpo (:8000)` → `mcp_server.py` (`stdio` JSON-RPC) → `kali_server.py (:5000)` → executes bounded Kali tools (`nmap`, `curl`, `python3`, `nikto`, `gobuster`, `sqlmap`) and returns raw `{stdout, stderr, return_code}` back to `Qwen3.8` for CWE analysis & remediation.
+- **Alignment Note:** `Qwen3.8-27B-Cyber-v1` is **uncensored / reduced-refusal** on authorized dual-use cybersecurity & CTF workflows (evaluated via refusal-rate vs. KL-divergence tradeoff before SFT; strictly intended for authorized labs).
+
+---
+
+<a id="training"></a>
+## 🏋️ How We Trained (Short Reproducible Pipeline)
+
+```bash
+# 1. Verify A100-80GB GPU & create clean Python environment
+nvidia-smi
+python3 -m venv venv && source venv/bin/activate
+pip install torch torchvision unsloth trl bitsandbytes datasets
+
+# 2. Build the 8,000-row deduplicated Cyber + Distillation corpus (cyber_distill_8k.jsonl)
+python3 training/build_dataset_8k.py
+
+# 3. Run 4-bit QLoRA (r=16, a=32, 500 steps, ~51 min on A100-80GB) & merge to 16-bit BF16
+python3 training/train_qlora_a100.py
+
+# 4. Run post-training sanity tests (CWE-120, CWE-639, CTF XOR) + unseen PrimeVul check
+python3 training/test_model.py
+```
+
+- **Training Scripts:** [`training/build_dataset_8k.py`](./training/build_dataset_8k.py) · [`training/train_qlora_a100.py`](./training/train_qlora_a100.py) · [`training/test_model.py`](./training/test_model.py)
+- **GGUF Quantization (`Q4_K_M`, `15.59 GiB`):** Built from the merged BF16 checkpoint via [`cloud-gpu/kaggle_diy_gguf_q4km.py`](./cloud-gpu/kaggle_diy_gguf_q4km.py).
 
 ---
 
@@ -175,6 +202,7 @@ mcpo --port 8000 -- $(pwd)/venv/bin/python $(pwd)/mcp_server.py --server http://
 | Path | Description |
 | :--- | :--- |
 | [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip) | Complete Kali MCP Server bundle (`kali-server/`, `mcp-server/`, `requirements*.txt`, `tests/`, `docs/`) |
+| [`training/`](./training/) | End-to-end 8k dataset builder, A100-80GB QLoRA trainer & post-training test scripts |
 | [`cloud-gpu/`](./cloud-gpu/) | Free Kaggle `2× T4` `llama-server` script ([`kaggle_server.py`](./cloud-gpu/kaggle_server.py)), GGUF builder & `opencode.json` |
 | [`prompts/`](./prompts/) | [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
 | [`benchmarks/`](./benchmarks/) | 1,000-Q eval script, PNG chart generators & [`VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) |
