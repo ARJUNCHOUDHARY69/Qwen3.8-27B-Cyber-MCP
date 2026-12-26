@@ -1,30 +1,24 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/banner_light.png">
-  <img alt="Qwen3.8-27B-Cyber-MCP Banner" src="./assets/banner_dark.png" width="100%">
-</picture>
+# 🛡️ Qwen3.8-27B-Cyber-MCP
 
-<br/>
+### Domain-Specialized 27B Hybrid-Attention Cybersecurity LLM + Kali Linux MCP Orchestration
 
-[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tgtg343%2FQwen3.8--27B--Cyber--v1-ffd21e?style=for-the-badge)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1)
-[![GGUF Q4_K_M](https://img.shields.io/badge/GGUF-Q4__K__M%20(15.59%20GiB)-0ea5e9?style=for-the-badge)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf)
-[![MMLU Security](https://img.shields.io/badge/MMLU--CompSec-88.0%25-10b981?style=for-the-badge)](#benchmarks)
-[![Cyber Avg](https://img.shields.io/badge/Cyber%20Avg-82.83%25-6366f1?style=for-the-badge)](#benchmarks)
-[![ARC-Challenge](https://img.shields.io/badge/ARC--Challenge-97.0%25-8b5cf6?style=for-the-badge)](#benchmarks)
-[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-22c55e?style=for-the-badge)](#license)
+[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tgtg343%2FQwen3.8--27B--Cyber--v1-ffd21e?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1)
+[![GGUF Q4_K_M](https://img.shields.io/badge/GGUF-Q4__K__M%20(15.59%20GiB)-0ea5e9?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf)
+[![MMLU Security](https://img.shields.io/badge/MMLU--CompSec-88.0%25-10b981?style=flat-square)](#benchmarks)
+[![Cyber Avg](https://img.shields.io/badge/Cyber%20Avg-82.83%25-6366f1?style=flat-square)](#benchmarks)
+[![ARC-Challenge](https://img.shields.io/badge/ARC--Challenge-97.0%25-8b5cf6?style=flat-square)](#benchmarks)
+[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-22c55e?style=flat-square)](#license)
 
 <p>
-  <strong>
-    <a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">🤗 Hugging Face Model</a> &nbsp;•&nbsp;
-    <a href="#architecture">🏗️ Architecture</a> &nbsp;•&nbsp;
-    <a href="#hardware">🖥️ Hardware Pipeline</a> &nbsp;•&nbsp;
-    <a href="#benchmarks">📊 1,000-Q Benchmarks</a> &nbsp;•&nbsp;
-    <a href="#mcp-deep-dive">🔌 Kali MCP Deep-Dive</a> &nbsp;•&nbsp;
-    <a href="#quickstart">🚀 Quick Start</a> &nbsp;•&nbsp;
-    <a href="#repo-map">📁 Repo Map</a>
-  </strong>
+  <a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">Hugging Face</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#hardware">Hardware</a> •
+  <a href="#benchmarks">Benchmarks</a> •
+  <a href="#mcp-deep-dive">Kali MCP</a> •
+  <a href="#quickstart">Quick Start</a> •
+  <a href="#repo-map">Repo Map</a>
 </p>
 
 </div>
