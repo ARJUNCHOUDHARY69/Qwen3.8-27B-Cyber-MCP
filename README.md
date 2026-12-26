@@ -50,11 +50,43 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 <a id="architecture"></a>
 ## 🏗️ System & Model Architecture (In-Depth)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture_mcp_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture_mcp_light.png">
-  <img alt="Qwen3.8-27B-Cyber-MCP Full System Architecture Diagram" src="./assets/architecture_mcp_dark.png" width="100%">
-</picture>
+```mermaid
+flowchart TB
+    subgraph L1["1. Model Layer — Qwen3.8-27B-Cyber-v1 (Hybrid 3:1 Backbone)"]
+        direction LR
+        M1["48x Gated DeltaNet Layers\n(Linear Attn · O(1) State)"]
+        M2["16x Full-Attention GQA Layers\n(4 KV Heads · 64 KB/tok KV)"]
+        M3["4-Bit QLoRA r=16, a=32\n(BF16 50.97 GB + Q4_K_M 15.59 GiB)"]
+        M1 --> M2 --> M3
+    end
+
+    subgraph L2["2. Free Cloud GPU Serving (Kaggle 2x Tesla T4)"]
+        direction LR
+        K1["llama-server CUDA (b13710)\n-ngl 99 · 32K Context · --jinja"]
+        K2["Cloudflare Tunnel\n(--protocol http2 · Bearer Auth)"]
+        K1 -->|"127.0.0.1:8081"| K2
+    end
+
+    subgraph L3["3. Operator Interface (Open WebUI / 5ire / OpenCode)"]
+        UI["Chat + Native Function Calling\n(Temp 0.2 · Max Tokens 4096 · 32K Ctx)"]
+    end
+
+    subgraph L4["4. Local Kali Linux MCP Execution Stack"]
+        direction LR
+        MCPO["MCPO Bridge (:8000)\nOpenAPI <-> MCP Proxy"]
+        MCP["mcp-server/mcp_server.py\nFastMCP (stdio JSON-RPC)"]
+        KAPI["kali-server/kali_server.py\nFlask REST API (:5000)"]
+        TOOLS["Real Kali Binaries\n(nmap, curl, python3, nikto, gobuster)"]
+        MCPO -->|"stdio"| MCP -->|"HTTP 127.0.0.1:5000"| KAPI -->|"CommandExecutor"| TOOLS
+    end
+
+    TGT["Authorized Lab Targets\n(PortSwigger, OWASP Juice Shop, HTB, Local VM)"]
+
+    L1 -.->|"Loaded as Q4_K_M GGUF"| K1
+    K2 <-->|"HTTPS /v1/chat/completions"| UI
+    UI <-->|"OpenAPI HTTP :8000"| MCPO
+    TOOLS <-->|"Scoped Requests & Output"| TGT
+```
 
 ### 1. Why `Qwen/Qwen3.8-27B` Hybrid Attention Is Ideal for Kali MCP Workflows
 Unlike traditional dense Transformers where KV cache grows linearly across every layer, `Qwen/Qwen3.8-27B` (`Qwen3_5ForConditionalGeneration`) uses a **64-layer 3:1 Hybrid Architecture** verified directly from `config.json`:
@@ -163,6 +195,31 @@ All 1,000 evaluation items were executed via [`benchmarks/hf_official_cyber_benc
 ## 🔌 In-Depth: How `mcp-server` & `kali-server` Work Together
 
 Understanding the exact **4-hop chain** makes debugging effortless and eliminates connection errors:
+
+```mermaid
+sequenceDiagram
+    actor User as Operator
+    participant UI as Open WebUI (Native FC)
+    participant GPU as Kaggle 2x T4 (llama-server)
+    participant MCPO as MCPO Bridge (:8000)
+    participant MCP as mcp_server.py (stdio)
+    participant KALI as kali_server.py (:5000)
+    participant LAB as Authorized Lab
+
+    User->>UI: Send target + structured prompt
+    UI->>GPU: POST /v1/chat/completions (prompt + OpenAPI tool schemas)
+    GPU-->>UI: reasoning_content (<think>) + tool_calls JSON
+    UI->>MCPO: POST http://<KALI_IP>:8000/command (tool args)
+    MCPO->>MCP: MCP JSON-RPC request over stdio
+    MCP->>KALI: POST http://127.0.0.1:5000/api/command
+    KALI->>LAB: Execute real Kali binary with timeout cap
+    LAB-->>KALI: Raw HTTP / scan response
+    KALI-->>MCP: JSON {stdout, stderr, return_code}
+    MCP-->>MCPO: MCP tool response
+    MCPO-->>UI: OpenAPI HTTP JSON result
+    UI->>GPU: Append raw tool output (KV prefix cached!)
+    GPU-->>User: Evidence + CWE Root Cause + Defensive Fix
+```
 
 ### Step-by-Step Lifecycle of One Tool Call
 
@@ -274,7 +331,7 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 | [`tests/`](./tests/) | Dockerized test environment & `pytest` suite for `kali-server` modules |
 | [`docs/`](./docs/) | Kali MCP architecture, usage guide, tool reference, streaming docs, WSL networking & upstream MIT license |
 | `requirements*.txt` | Exact Python dependencies (`requirements.kali.txt`, `requirements.mcp.txt`, `requirements.txt`) |
-| [`assets/`](./assets/) | 9 visual PNGs (live HF page screenshot + dark/light architecture, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
+| [`assets/`](./assets/) | 7 visual PNGs (live HF page screenshot + dark/light hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
 
