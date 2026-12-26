@@ -270,7 +270,7 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 | [`tests/`](./tests/) | Dockerized test environment & `pytest` suite for `kali-server` modules |
 | [`docs/`](./docs/) | Kali MCP architecture, usage guide, tool reference, streaming docs, WSL networking & upstream MIT license |
 | `requirements*.txt` | Exact Python dependencies (`requirements.kali.txt`, `requirements.mcp.txt`, `requirements.txt`) |
-| [`assets/`](./assets/) | 10 dark/light auto-switching visual PNGs (hero banner, architecture diagram, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
+| [`assets/`](./assets/) | 8 dark/light auto-switching visual PNGs (architecture diagram, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
 
