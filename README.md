@@ -73,7 +73,7 @@ flowchart TB
 
     subgraph L4["4. Local Kali Linux MCP Execution Stack"]
         direction LR
-        MCPO["MCPO Bridge (:8000)\nOpenAPI <-> MCP Proxy"]
+        MCPO["MCPO Bridge (:8000)\nOpenAPI to MCP Proxy"]
         MCP["mcp-server/mcp_server.py\nFastMCP (stdio JSON-RPC)"]
         KAPI["kali-server/kali_server.py\nFlask REST API (:5000)"]
         TOOLS["Real Kali Binaries\n(nmap, curl, python3, nikto, gobuster)"]
@@ -208,8 +208,8 @@ sequenceDiagram
 
     User->>UI: Send target + structured prompt
     UI->>GPU: POST /v1/chat/completions (prompt + OpenAPI tool schemas)
-    GPU-->>UI: reasoning_content (<think>) + tool_calls JSON
-    UI->>MCPO: POST http://<KALI_IP>:8000/command (tool args)
+    GPU-->>UI: reasoning_content (think) + tool_calls JSON
+    UI->>MCPO: POST http://KALI_IP:8000/command (tool args)
     MCPO->>MCP: MCP JSON-RPC request over stdio
     MCP->>KALI: POST http://127.0.0.1:5000/api/command
     KALI->>LAB: Execute real Kali binary with timeout cap
