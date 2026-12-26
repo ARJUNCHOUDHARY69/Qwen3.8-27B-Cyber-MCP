@@ -1,0 +1,42 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+env/
+open-webui-env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Model weights & huge datasets (hosted on Hugging Face, never in Git!)
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+*.jsonl
+*.parquet
+model_cache/
+hf_cache/
+
+# Secrets, tokens, cookies & local runtime logs
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+cookies.txt
+*.cookies
+mcp_audit.jsonl
+*.log
+tmp/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "kaggle-cyber": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kaggle 2xT4 Cyber-v1",
+      "options": {
+        "baseURL": "https://YOUR-TUNNEL.trycloudflare.com/v1",
+        "apiKey": "cyber-YOUR-KEY",
+        "timeout": false,
+        "headerTimeout": false,
+        "chunkTimeout": false
+      },
+      "models": {
+        "qwen38-cyber-v1": {
+          "id": "tgtg343/Qwen3.8-27B-Cyber-v1",
+          "name": "Qwen3.8-27B-Cyber-v1 (Kaggle 2xT4)",
+          "reasoning": true,
+          "tool_call": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      }
+    }
+  },
+  "model": "kaggle-cyber/qwen38-cyber-v1",
+  "small_model": "kaggle-cyber/qwen38-cyber-v1",
+  "mcp": {
+    "kali-linux": {
+      "type": "local",
+      "command": [
+        "mcp-server",
+        "--server",
+        "http://127.0.0.1:5000",
+        "--timeout",
+        "300"
+      ],
+      "enabled": true,
+      "timeout": 300000
+    }
+  }
+}
