@@ -227,9 +227,9 @@ sequenceDiagram
 1. **Prompt + Tool Discovery (`Open WebUI`):** When you send a message in Open WebUI with the `kali` tool toggled ON and **`Function Calling = Native`**, Open WebUI fetches the OpenAPI tool schemas from `mcpo` (`http://<KALI_IP>:8000/openapi.json`) and includes them in the `tools` array sent to Kaggle's `llama-server`.
 2. **Reasoning & Native XML Tool Call (`Kaggle 2× T4`):** `llama-server` injects those tool schemas using the sanitized Qwen3.8 Jinja template (`--jinja`), generates `<think>...</think>` reasoning (`reasoning_content`), emits an XML `<tool_call><function=tool_command_post>...</function></tool_call>`, and parses it automatically into standard OpenAI JSON `tool_calls`.
 3. **OpenAPI Request (`Open WebUI` → `MCPO :8000`):** Open WebUI sends `POST http://<KALI_IP>:8000/command` (or `/nmap`, `/nikto`, `/health`) with the JSON arguments chosen by the model.
-4. **Protocol Translation (`MCPO :8000` → `mcp-server/mcp_server.py`):** `mcpo` translates that HTTP POST into an **MCP JSON-RPC request** sent over `stdin`/`stdout` (`stdio`) to [`mcp-server/mcp_server.py`](./mcp-server/mcp_server.py).
-5. **REST Dispatch (`mcp-server` → `kali-server :5000`):** `mcp_server.py` forwards the request via local HTTP (`http://127.0.0.1:5000/api/command`, `/api/tools/nmap`, `/health`, etc.) to the Flask REST API running in [`kali-server/kali_server.py`](./kali-server/kali_server.py).
-6. **Execution & Capture (`kali-server/core/command_executor.py`):** Flask routes ([`kali-server/api/routes.py`](./kali-server/api/routes.py)) dispatch the call through [`kali-server/tools/kali_tools.py`](./kali-server/tools/kali_tools.py) and `CommandExecutor`, running the real Kali Linux binary (`nmap`, `curl`, `python3`, `nikto`, `gobuster`, `sqlmap`, `searchsploit`) with bounded timeout handling and live stdout/stderr capture.
+4. **Protocol Translation (`MCPO :8000` → `mcp-server/mcp_server.py`):** `mcpo` translates that HTTP POST into an **MCP JSON-RPC request** sent over `stdin`/`stdout` (`stdio`) to `mcp-server/mcp_server.py` (inside [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip)).
+5. **REST Dispatch (`mcp-server` → `kali-server :5000`):** `mcp_server.py` forwards the request via local HTTP (`http://127.0.0.1:5000/api/command`, `/api/tools/nmap`, `/health`, etc.) to the Flask REST API running in `kali-server/kali_server.py`.
+6. **Execution & Capture (`kali-server/core/command_executor.py`):** Flask routes (`kali-server/api/routes.py`) dispatch the call through `kali-server/tools/kali_tools.py` and `CommandExecutor`, running the real Kali Linux binary (`nmap`, `curl`, `python3`, `nikto`, `gobuster`, `sqlmap`, `searchsploit`) with bounded timeout handling and live stdout/stderr capture.
 7. **Structured Return (`kali-server` → `mcp-server` → `mcpo` → `Open WebUI`):** Raw `{stdout, stderr, return_code, timed_out}` travels back up the exact same chain to Open WebUI.
 8. **Evidence-Grounded Analysis (`Qwen3.8-27B-Cyber-v1`):** Open WebUI feeds the raw tool output back into `Qwen3.8-27B-Cyber-v1` (reusing the cached KV prefix in `<1s`!) to either take the next focused diagnostic step or deliver the final CWE + defensive remediation report.
 
@@ -237,8 +237,8 @@ sequenceDiagram
 
 | Component | Entry File | Listening Port / Transport | Key Internal Modules |
 | :--- | :--- | :---: | :--- |
-| **Kali Tools API Server** | [`kali-server/kali_server.py`](./kali-server/kali_server.py) | `127.0.0.1:5000` *(Flask REST)* | `api/routes.py` · `core/command_executor.py` · `tools/kali_tools.py` · `core/ssh_manager.py` · `utils/network_utils.py` |
-| **Kali MCP Bridge** | [`mcp-server/mcp_server.py`](./mcp-server/mcp_server.py) | `stdio` *(JSON-RPC)* | Registers all FastMCP tools (`tool_health_post`, `tool_command_post`, `nmap`, `nikto`, `gobuster`, `sqlmap`, etc.) and calls `:5000` |
+| **Kali Tools API Server** | `kali-server/kali_server.py` *(in [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip))* | `127.0.0.1:5000` *(Flask REST)* | `api/routes.py` · `core/command_executor.py` · `tools/kali_tools.py` · `core/ssh_manager.py` · `utils/network_utils.py` |
+| **Kali MCP Bridge** | `mcp-server/mcp_server.py` *(in [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip))* | `stdio` *(JSON-RPC)* | Registers all FastMCP tools (`tool_health_post`, `tool_command_post`, `nmap`, `nikto`, `gobuster`, `sqlmap`, etc.) and calls `:5000` |
 | **MCPO OpenAPI Proxy** | `mcpo --port 8000 -- ...` | `0.0.0.0:8000` *(OpenAPI HTTP)* | Exposes `mcp_server.py` as Swagger/OpenAPI endpoints (`/docs`) for Open WebUI |
 | **Kaggle Cloud Inference** | [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) | `127.0.0.1:8081+` → Cloudflare HTTPS | `llama-server` CUDA `b13710` (`32K` ctx) + `cloudflared --protocol http2 --edge-ip-version 4` |
 
@@ -893,9 +893,12 @@ Before running multi-step chats — or when testing authorized REST API labs —
 2. Paste [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) into 1 cell and click **Run** (~90 sec cold start).
 3. Wait for **`100% END-TO-END VERIFIED LIVE!`** and copy the printed `Base URL` (`https://....trycloudflare.com/v1`) and `API Key` (`cyber-...`).
 
-### Step 2 — Start Kali Tools Server & MCPO Bridge (Local Kali Linux)
+### Step 2 — Unzip `MCP-Kali-Server.zip` & Start Kali Server + MCPO Bridge (Local Kali Linux)
 
 ```bash
+# Unzip the Kali MCP server bundle on your Kali machine:
+unzip MCP-Kali-Server.zip && cd MCP-Kali-Server
+
 # Terminal 1 — Start Kali Tools REST API Server (port 5000)
 cd kali-server
 python3 -m venv venv && source venv/bin/activate
@@ -905,7 +908,7 @@ sudo ./venv/bin/python kali_server.py --port 5000
 
 ```bash
 # Terminal 2 — Start MCPO OpenAPI Proxy (port 8000 -> always points to 127.0.0.1:5000!)
-cd mcp-server
+cd MCP-Kali-Server/mcp-server
 python3 -m venv venv && source venv/bin/activate
 pip install -r ../requirements.mcp.txt mcpo
 mcpo --port 8000 -- \
@@ -952,17 +955,13 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 <a id="repo-map"></a>
 ## 📁 Repository Structure
 
-| Directory | Contents |
+| Directory / File | Contents |
 | :--- | :--- |
-| [`kali-server/`](./kali-server/) | Flask REST API (`port 5000`) wrapping real Kali security tools (`api/`, `core/`, `tools/`, `utils/`) |
-| [`mcp-server/`](./mcp-server/) | Official MCP `stdio` server (`mcp_server.py`) bridging MCP clients / `mcpo` to `kali-server` |
+| [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip) | Complete raw Kali MCP Server package (`kali-server/`, `mcp-server/`, `requirements*.txt`, `tests/`, `docs/`) |
 | [`cloud-gpu/`](./cloud-gpu/) | Free Kaggle `2× T4` CUDA `llama-server` launcher (`kaggle_server.py`), DIY GGUF converter & `opencode.json` |
 | [`prompts/`](./prompts/) | Production [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & MCP-active [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
 | [`benchmarks/`](./benchmarks/) | Reproducible 1,000-Q official evaluation script, PNG chart generators & 14-paper [`VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) |
 | [`hf_space/`](./hf_space/) | Deployable Gradio Web Chat UI for Hugging Face Spaces |
-| [`tests/`](./tests/) | Dockerized test environment & `pytest` suite for `kali-server` modules |
-| [`docs/`](./docs/) | Kali MCP architecture, usage guide, tool reference, streaming docs, WSL networking & upstream MIT license |
-| `requirements*.txt` | Exact Python dependencies (`requirements.kali.txt`, `requirements.mcp.txt`, `requirements.txt`) |
 | [`assets/`](./assets/) | 7 visual PNGs (live HF page screenshot + dark/light hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
@@ -973,4 +972,4 @@ ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 > **Responsible Use Notice:** `Qwen3.8-27B-Cyber-v1` is a domain-specialized cybersecurity LLM with reduced false-refusal behavior for dual-use security workflows. This repository and model are intended **strictly for authorized Capture The Flag (CTF) labs, PortSwigger Web Security Academy, OWASP Juice Shop, Hack The Box, TryHackMe, defensive source-code auditing, and explicitly authorized targets**. Never run security tools against any system without explicit written permission.
 
 - **License:** Apache-2.0 ([`LICENSE`](./LICENSE)).
-- **Third-Party Attribution:** `kali-server/` and `mcp-server/` build upon `MCP-Kali-Server` (MIT License — preserved in [`docs/MCP_Kali_Server_upstream_LICENSE.txt`](./docs/MCP_Kali_Server_upstream_LICENSE.txt)).
+- **Third-Party Attribution:** [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip) builds upon `MCP-Kali-Server` (MIT License, included inside the archive).
