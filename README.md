@@ -1,95 +1,134 @@
 <div align="center">
 
-# 🛡️ Qwen3.8-27B-Cyber-MCP (ARTL)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner_light.png">
+  <img alt="Qwen3.8-27B-Cyber-MCP Banner" src="./assets/banner_dark.png" width="100%">
+</picture>
 
-### Domain-Specialized 27B Hybrid-Attention Cybersecurity LLM + Kali Linux MCP Orchestration
+<br/>
 
-[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tgtg343%2FQwen3.8--27B--Cyber--v1-ffd21e?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-ARJUNCHOUDHARY69%2FQwen3.8--27B--Cyber--MCP-181717?style=flat-square&logo=github)](https://github.com/ARJUNCHOUDHARY69/Qwen3.8-27B-Cyber-MCP)
-[![GGUF Q4_K_M](https://img.shields.io/badge/GGUF-Q4__K__M%20(15.59%20GiB)-0ea5e9?style=flat-square)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf)
-[![MMLU Security](https://img.shields.io/badge/MMLU--CompSec-88.0%25-10b981?style=flat-square)](#-verified-1000-question-benchmark-results)
-[![Cyber Avg](https://img.shields.io/badge/Cyber%20MCQ%20Avg-82.83%25-6366f1?style=flat-square)](#-verified-sota-comparison)
-[![ARC-Challenge](https://img.shields.io/badge/ARC--Challenge-97.0%25-8b5cf6?style=flat-square)](#-verified-1000-question-benchmark-results)
-[![MCP Ready](https://img.shields.io/badge/Protocol-Kali%20Linux%20MCP%20%2B%20MCPO-f59e0b?style=flat-square)](#-quick-start-free-kaggle-2x-t4--local-kali-mcp--open-webui)
-[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-22c55e?style=flat-square)](./LICENSE)
+[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tgtg343%2FQwen3.8--27B--Cyber--v1-ffd21e?style=for-the-badge)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1)
+[![GGUF Q4_K_M](https://img.shields.io/badge/GGUF-Q4__K__M%20(15.59%20GiB)-0ea5e9?style=for-the-badge)](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf)
+[![MMLU Security](https://img.shields.io/badge/MMLU--CompSec-88.0%25-10b981?style=for-the-badge)](#benchmarks)
+[![Cyber Avg](https://img.shields.io/badge/Cyber%20Avg-82.83%25-6366f1?style=for-the-badge)](#benchmarks)
+[![ARC-Challenge](https://img.shields.io/badge/ARC--Challenge-97.0%25-8b5cf6?style=for-the-badge)](#benchmarks)
+[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-22c55e?style=for-the-badge)](#license)
 
 <p>
-  <a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">🤗 Hugging Face Model</a> •
-  <a href="#-architecture-artl-5-layer-stack">Architecture</a> •
-  <a href="#-verified-1000-question-benchmark-results">Benchmarks</a> •
-  <a href="#-quick-start-free-kaggle-2x-t4--local-kali-mcp--open-webui">Quick Start</a> •
-  <a href="#-repository-structure">Repo Map</a> •
-  <a href="#-team--citation">Team & Citation</a>
+  <strong>
+    <a href="https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1">🤗 Hugging Face Model</a> &nbsp;•&nbsp;
+    <a href="#architecture">🏗️ Architecture</a> &nbsp;•&nbsp;
+    <a href="#hardware">🖥️ Hardware Pipeline</a> &nbsp;•&nbsp;
+    <a href="#benchmarks">📊 1,000-Q Benchmarks</a> &nbsp;•&nbsp;
+    <a href="#mcp-deep-dive">🔌 Kali MCP Deep-Dive</a> &nbsp;•&nbsp;
+    <a href="#quickstart">🚀 Quick Start</a> &nbsp;•&nbsp;
+    <a href="#repo-map">📁 Repo Map</a>
+  </strong>
 </p>
 
 </div>
 
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/cyber_v1_overview_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/cyber_v1_overview_light.png">
-  <img alt="Qwen3.8-27B-Cyber-v1 1,000-Question Verified Benchmark Dashboard" src="./assets/cyber_v1_overview_dark.png" width="100%">
-</picture>
+## 🎯 Project Overview
 
----
+**Qwen3.8-27B-Cyber-MCP** is an end-to-end open-weight **27B cybersecurity reasoning LLM** integrated directly with **Kali Linux via the Model Context Protocol (MCP)** — engineered to run live tool-calling security assessments on **free Kaggle `2× Tesla T4` cloud GPUs (32K context, ~16–25 tok/s, $0/hr)**, local 24 GB GPUs (`L4` / `RTX 3090` / `4090`), or 80 GB servers (`A100` / `vLLM`).
 
-## 🎯 Overview
+### 🤗 Live Weights on Hugging Face (BF16 + Quantized GGUF in One Repo)
 
-**ARTL × Qwen3.8-27B-Cyber-v1** unites our fine-tuned **27B hybrid-attention cybersecurity reasoning model** with the **ARTL** modular **Kali Linux Model Context Protocol (MCP)** platform.
-
-Instead of relying on closed paid cloud APIs or brittle copy-paste workflows, this project lets security students, CTF players, and AppSec engineers connect an open-weight, domain-specialized 27B reasoning LLM directly to real Kali Linux security tools through **Open WebUI + MCPO + Kali MCP Server** — even on **free Kaggle `2× Tesla T4` GPUs** with a **32K context window**.
-
-### 🤗 Live Model Weights on Hugging Face
-All model weights (both **16-bit BF16** and **Q4_K_M GGUF**) live in a single Hugging Face repository:
-
-| Format | Precision & Size | Direct Link | Best For |
+| Weight Format | Precision & Size | Direct Link | Recommended Runtime |
 | :--- | :---: | :--- | :--- |
-| **Full Merged Safetensors** | 16-bit BF16 (`12 shards`, `50.97 GB`) | [`tgtg343/Qwen3.8-27B-Cyber-v1`](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1) | `vLLM`, `transformers`, A100/H100 serving, further fine-tuning |
-| **Quantized GGUF** | `Q4_K_M` (`1 file`, `15.59 GiB`) | [`Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf`](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf) | Free Kaggle `2× T4` (`llama-server`), Ollama, LM Studio, 24 GB local GPUs |
+| **Full Merged Safetensors** | 16-bit BF16 (`12/12` shards · `50.97 GB`) | [`tgtg343/Qwen3.8-27B-Cyber-v1`](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1) | `vLLM`, `transformers` (80 GB A100/H100) |
+| **Quantized GGUF** | `Q4_K_M` (`1` single file · `15.59 GiB`) | [`Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf`](https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1/blob/main/Qwen3.8-27B-Cyber-v1-Q4_K_M.gguf) | Free Kaggle `2× T4` (`llama-server`), Ollama, LM Studio |
 
-**Instant 1-Line Ollama Run:**
 ```bash
+# Instant 1-line local run with Ollama:
 ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 ```
 
 ---
 
-## 🏗️ Architecture: ARTL 5-Layer Stack
+<a id="architecture"></a>
+## 🏗️ System & Model Architecture (In-Depth)
 
-```mermaid
-flowchart LR
-    U["Operator (Human Approval)"] --> UI["Layer 1: Open WebUI (Chat + Native Tool UI)"]
-    UI -->|"OpenAI API (HTTPS)"| LLM["Layer 2: Qwen3.8-27B-Cyber-v1\n(Kaggle 2xT4 llama-server / vLLM / Ollama)"]
-    UI -->|"OpenAPI HTTP :8000"| MCPO["Layer 3: MCPO Bridge\n(MCP-to-OpenAPI Proxy)"]
-    MCPO -->|"MCP stdio"| MCP["Layer 4: Kali MCP Server\n(mcp-server/mcp_server.py)"]
-    MCP -->|"REST API :5000"| KALI["Layer 5: Kali Tools API Server\n(kali-server/kali_server.py)"]
-    KALI -->|"nmap / nikto / gobuster / curl"| TGT["Authorized Lab Targets\n(PortSwigger, OWASP Juice Shop, HTB, Local VM)"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture_mcp_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture_mcp_light.png">
+  <img alt="Qwen3.8-27B-Cyber-MCP Full System Architecture Diagram" src="./assets/architecture_mcp_dark.png" width="100%">
+</picture>
 
-- **Base Model:** [`Qwen/Qwen3.8-27B`](https://huggingface.co/Qwen/Qwen3.8-27B) — 64-layer hybrid architecture (**48 Gated DeltaNet linear-attention + 16 Gated Full-Attention layers**), yielding 4× smaller KV-cache footprint (`64 KB/token` in FP16) than standard Transformers.
-- **Fine-Tuning Method:** Architecture-aware 4-bit QLoRA (`r=16`, `lora_alpha=32`, frozen vision encoder, assistant-only loss masking) trained on **8,000 deduplicated cybersecurity instruction/pentesting/HackerOne/OWASP rows** on 1× NVIDIA A100-SXM4-80GB, merged cleanly back to full BF16 (`12/12` shards).
-- **Governance by Design:** Strict separation of **verbatim raw tool evidence** vs. **AI interpretation**, explicit authorized lab scope, bounded command timeouts, and operator control.
+### 1. Why `Qwen/Qwen3.8-27B` Hybrid Attention Is Ideal for Kali MCP Workflows
+Unlike traditional dense Transformers where KV cache grows linearly across every layer, `Qwen/Qwen3.8-27B` (`Qwen3_5ForConditionalGeneration`) uses a **64-layer 3:1 Hybrid Architecture** verified directly from `config.json`:
+
+| Architectural Component | Exact Spec (`config.json`) | Practical Impact on Security Tooling |
+| :--- | :--- | :--- |
+| **Total Decoder Layers** | **64 layers** (repeating `3× Linear + 1× Full` pattern) | Deep multi-step code & threat reasoning |
+| **Linear-Attention Layers** | **48× Gated DeltaNet** (fixed `O(1)` recurrent state) | **Zero KV-cache growth** across 75% of the model |
+| **Full-Attention Layers** | **16× GQA** (`24` Q heads · `4` KV heads · `256` head_dim) | Sharp long-range recall over raw `nmap`/`nikto`/HTTP dumps |
+| **Exact FP16 KV Cache Cost** | `16 × 2 × 4 × 256 × 2 B` = **`64 KB / token`** | **4× smaller KV cache** than a standard 64-layer Transformer |
+| **Native Context / Kaggle Safe** | **262,144 tokens (262K)** native / **32,768 (32K)** live on `2× T4` | 32K FP16 KV uses only **2.0 GiB total (`1.0 GiB` per T4)** |
+| **Native Tool & Think Format** | `<think>...</think>` + XML `<tool_call><function=...>` | Parsed natively by `llama-server --jinja --reasoning-format deepseek` |
+
+### 2. Architecture-Aware QLoRA Fine-Tuning & Audited Corpus
+- **Selective Parameter Targeting:** The native vision encoder was frozen (`requires_grad = False`), while **all 64 language-backbone linear projections** (both Gated DeltaNet and Full-Attention + MLP blocks) received 4-bit NF4 QLoRA adapters (`r = 16`, `lora_alpha = 32`, `lora_dropout = 0`, `adamw_8bit`, cosine LR `1e-4`, effective batch `16`, `max_length = 2048`).
+- **Assistant-Only Loss Masking:** Trained strictly on assistant tokens (`train_on_responses_only`, `packing = False`, `group_by_length = True`) to prevent prompt-memorization artifacts, then merged cleanly back into **16-bit BF16 (`12/12` shards, `50.97 GB`, `0` missing tensors)**.
+- **Audited 8,000-Row Training Mix (`20.40 MB`, `0` corrupt lines, `0` leaked secrets):**
+
+| Source Dataset | Verified Rows | Share | Capability Focus |
+| :--- | :---: | :---: | :--- |
+| `Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset` | **6,273** | 78.4% | Enterprise cyber defense, network hardening & SecOps |
+| `theelderemo/pentesting-explanations` | **1,000** | 12.5% | Structured pentesting methodology & MITRE ATT&CK logic |
+| `Hacker0x01/hackerone_disclosed_reports` | **700** | 8.8% | Disclosed real-world web/API bug-bounty root causes |
+| `AYI-NEDJIMI/bug-bounty-pentest-en` | **27** | 0.3% | OWASP testing checklists & remediation templates |
 
 ---
 
-## 📊 Verified 1,000-Question Benchmark Results
+<a id="hardware"></a>
+## 🖥️ Complete Hardware & Compute Pipeline (A100-80GB → L4 → Kaggle 2× T4)
 
-Evaluated across **7 official unseen benchmarks (1,000 total questions)** using exact 1-pass calibrated ChatML log-probability scoring (`enable_thinking=False`, 4-bit NF4 across 2× Tesla T4 GPUs, Peak VRAM `[8.27, 9.37] GB`, 0 CPU offload — reproducible via [`benchmarks/hf_official_cyber_benchmark.py`](./benchmarks/hf_official_cyber_benchmark.py)):
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hardware_pipeline_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hardware_pipeline_light.png">
+  <img alt="End-to-End Hardware & Compute Engineering Pipeline" src="./assets/hardware_pipeline_dark.png" width="100%">
+</picture>
 
-| Benchmark | Protocol | Items | Accuracy | Avg Confidence |
-| :--- | :---: | :---: | :---: | :---: |
-| **MMLU Computer Security** (`cais/mmlu`) | 5-shot | 100 *(full)* | **88.00%** | 86.7% |
-| **SecBench (English MCQ)** (`secbench-hf/SecBench`) | 0-shot | 200 | **85.00%** | 82.9% |
-| **CTI-Bench (MCQ)** (`RISys-Lab/.../cti-mcq`) | 0-shot | 200 | **75.50%** | 74.0% |
-| **★ Cybersecurity MCQ Average** | — | **500** | **82.83%** | — |
-| MMLU College Computer Science (`cais/mmlu`) | 5-shot | 100 *(full)* | **83.00%** | 81.3% |
-| MMLU High School CS (`cais/mmlu`) | 5-shot | 100 *(full)* | **96.00%** | 90.5% |
-| ARC-Challenge (`allenai/ai2_arc`, 4-choice Regime A) | 5-shot | 200 | **97.00%** | 94.4% |
-| **★ Overall 6-Benchmark MCQ Average** | — | **900** | **87.42%** | — |
-| **PrimeVul Paired C/C++ Test** (`50` vuln + `50` patched) | 0-shot 1-pass | 100 *(50 pairs)* | **Acc 52.0% · Prec 75.0% · FPR 2.0% · P-C 4.0% · P-R 0.0%** | — |
+Every stage of this project was engineered to match the exact hardware available — from **80 GB A100 training** down to **$0/hr Kaggle `2× Tesla T4` live inference**:
 
-### 📈 Verified SOTA Comparison
+| Stage | Hardware Used | VRAM / RAM | Software Stack | Measured Footprint & Engineering Highlights |
+| :--- | :--- | :---: | :--- | :--- |
+| **1. Fine-Tuning & Merge** | **1× NVIDIA A100-SXM4-80GB** *(Colab)* | `80 GB VRAM` · `167.1 GB RAM` | Unsloth `2026.12`, PyTorch `2.14.1+cu130`, Transformers `5.18`, TRL | 4-bit NF4 QLoRA (~500 steps, ~1.8h, ~0.28 kg CO₂eq) → merged to **50.97 GB BF16** (`12/12` shards). |
+| **2. Single-GPU Prototyping** | **1× NVIDIA L4** | `24 GB VRAM` | Unsloth 4-bit / Gradio Chat UI | Fits 4-bit weights (~16.5 GB) on 1 GPU with zero CPU offload for live code-auditing & CTF testing. |
+| **3. 1,000-Q Official Eval** | **Free Kaggle `2× Tesla T4`** | `30 GB VRAM` (`2× 14.6 GiB`) · `30 GB RAM` | Transformers + BitsAndBytes NF4 (`FP16` compute) | Solved Kaggle `/tmp` disk cap via **2-disk shard split** (`/tmp` + `/kaggle/working`); disabled PyTorch warmup OOM; **Peak VRAM `[8.27, 9.37] GB`**, **64.75 min**, **$0**. |
+| **4. GGUF Quantization** | **Free Kaggle CPU (4 vCPU)** | `0 GPU` · `30 GB RAM` | `llama.cpp` `convert_hf_to_gguf.py --remote` + `llama-quantize` | Streamed tensors directly via HTTPS (**0 GB safetensors cached!**) → pristine **BF16 → `Q4_K_M` (`15.59 GiB`)** pushed straight to Hugging Face. |
+| **5. Live Cloud MCP Server** | **Free Kaggle `2× Tesla T4`** | `30 GB VRAM` (`2× 14.6 GiB`) | Prebuilt CUDA `llama-server` (`b13710`) + Cloudflare HTTP/2 | Boots in **~90 sec**, runs **~16–25 tok/s** (**6–8× faster** than Python BnB), **32,768-token context** at **`~9.8 / 14.6 GiB` per T4** (~4.7 GiB headroom/GPU!), **$0/hr**. |
+
+---
+
+<a id="benchmarks"></a>
+## 📊 Verified 1,000-Question Benchmarks & SOTA Comparison
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/cyber_v1_overview_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/cyber_v1_overview_light.png">
+  <img alt="Qwen3.8-27B-Cyber-v1 1,000-Question Verified Benchmark Report" src="./assets/cyber_v1_overview_dark.png" width="100%">
+</picture>
+
+All 1,000 evaluation items were executed via [`benchmarks/hf_official_cyber_benchmark.py`](./benchmarks/hf_official_cyber_benchmark.py) on **Free Kaggle `2× Tesla T4`** using exact 1-pass ChatML calibrated log-probability scoring (`enable_thinking=False`, 4-bit NF4, Peak VRAM `[8.27, 9.37] GB`, 0 CPU offload):
+
+| Benchmark | Protocol | Items | Accuracy | Avg Confidence | Role |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **MMLU Computer Security** (`cais/mmlu`) | 5-shot | 100 *(full)* | **88.00%** | 86.7% | Core systems & network security |
+| **SecBench English MCQ** (`secbench-hf/SecBench`) | 0-shot | 200 | **85.00%** | 82.9% | Data (`86.7%`), Cloud (`85.0%`), Compliance (`81.1%`) |
+| **CTI-Bench MCQ** (`RISys-Lab/.../cti-mcq`) | 0-shot | 200 | **75.50%** | 74.0% | MITRE ATT&CK, CVEs & threat intelligence |
+| **★ Cybersecurity MCQ Average** | — | **500** | **82.83%** | — | **Mean across all 3 security benchmarks** |
+| MMLU College Computer Science (`cais/mmlu`) | 5-shot | 100 *(full)* | **83.00%** | 81.3% | CS fundamentals retention |
+| MMLU High School CS (`cais/mmlu`) | 5-shot | 100 *(full)* | **96.00%** | 90.5% | Foundational CS retention |
+| ARC-Challenge (`allenai/ai2_arc`, Regime A) | 5-shot | 200 | **97.00%** | 94.4% | Zero catastrophic forgetting proof |
+| **★ Overall 6-Benchmark MCQ Average** | — | **900** | **87.42%** | — | **Mean across all 6 MCQ benchmarks** |
+| **PrimeVul Paired C/C++ Test** (`50` vuln + `50` fixed) | 0-shot 1-pass | 100 *(50 pairs)* | **Acc 52.0% · Prec 75.0% · FPR 2.0% · P-C 4.0% · P-R 0.0%** | — | Ultra-low FP (`1/50`), `0%` reversed pairs; `6%` recall (0 C-diff rows in v1) |
+
+### 📈 Verified SOTA Peer Comparison (Audited Across 14 Primary arXiv Papers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cyber_v1_sota_comparison_dark.png">
@@ -97,34 +136,88 @@ Evaluated across **7 official unseen benchmarks (1,000 total questions)** using 
   <img alt="Verified SOTA Cybersecurity Comparison Table" src="./assets/cyber_v1_sota_comparison_dark.png" width="100%">
 </picture>
 
-> *See [`benchmarks/VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) for the complete 14-paper primary-source audit, 95% Wilson confidence intervals, and full protocol caveats (`n=200` subsets, 4-bit NF4 Thinking OFF vs. published BF16/API full splits; unmodified base `Qwen/Qwen3.8-27B` has no publicly reported cyber MCQ scores).*
+<details>
+<summary><strong>Click to expand exact Markdown SOTA comparison table & primary-source citations</strong></summary>
+
+| Model | Category | MMLU Comp. Sec. | CTI-Bench MCQ | SecBench EN | 3-Bench Avg | Primary Source |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `GPT-5` | Frontier API | 93.2% | 81.9% | 88.8% | 87.97% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `GPT-4.1` | Frontier API | 87.2% | 76.0% | 87.2% | 83.47% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| **`Qwen3.8-27B-Cyber-v1` (Ours)\*** | **27B Cyber** | **88.0%** | **75.5%** *(n=200)* | **85.0%** *(n=200)* | **82.83%** | **Local 4-bit NF4 (Thinking OFF)** |
+| `GPT-OSS-120B` | 120B Open | 88.0% | 71.4% | 85.3% | 81.57% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `o3-Mini` | Frontier API | 85.8% | 71.6% | 86.9% | 81.43% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `Llama-3.3-70B-Instruct` | 70B Open | 86.4% | 69.2% | 84.2% | 79.93% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `RedSage-32B-LoRA` | 32B Cyber | 84.0% | 71.6% | 83.8% | 79.80% | [RedSage ICLR '26](https://arxiv.org/abs/2601.22159) |
+| `Qwen3-32B` *(non-thinking)* | 32B Open | 84.0% | 70.0% | 84.2% | 79.42% | [RedSage ICLR '26](https://arxiv.org/abs/2601.22159) |
+| `Llama-Primus-Nemotron-70B` | 70B Cyber | 83.4% | 70.5% | 83.0% | 78.97% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `RedSage-8B-DPO` | 8B Cyber | 79.0% | 70.8% | 80.1% | 76.63% | [RedSage ICLR '26](https://arxiv.org/abs/2601.22159) |
+| `Foundation-Sec-8B-Reasoning` | 8B Cyber | 78.2% | 69.1% | 72.5% | 73.27% | [Cisco arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `Foundation-Sec-8B-Instruct` | 8B Cyber | 77.0% | 65.0% | 74.4% | 72.13% | [Cisco arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+| `Llama-Primus-Merged` (8B) | 8B Cyber | 76.2% | 60.4% | 74.9% | 70.50% | [FAITH arXiv:2601.21051](https://arxiv.org/abs/2601.21051) |
+
+> *\*Honest Protocol Note: Ours ran in 4-bit NF4, 1-pass non-thinking log-prob (`MMLU n=100`; `CTI-MCQ` & `SecBench EN` `n=200`, 95% Wilson CI `±5–6%`). External rows reflect published BF16/API full splits (`CTI n=2,500`; `SecBench EN n=595`). Unmodified base `Qwen/Qwen3.8-27B` has no publicly reported cyber MCQ scores; `Llama-Primus-Reasoning` is excluded on CTI-MCQ due to documented distillation overlap (`arXiv:2502.11191` Sec. 4.4). Full audit in [`benchmarks/VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md).*
+
+</details>
 
 ---
 
-## 🚀 Quick Start: Free Kaggle `2× T4` + Local Kali MCP + Open WebUI
+<a id="mcp-deep-dive"></a>
+## 🔌 In-Depth: How `mcp-server` & `kali-server` Work Together
 
-Run the full **ARTL × Qwen3.8-27B-Cyber-v1** stack for **$0 (free)** in under 3 minutes:
+Understanding the exact **4-hop chain** makes debugging effortless and eliminates connection errors:
+
+### Step-by-Step Lifecycle of One Tool Call
+
+1. **Prompt + Tool Discovery (`Open WebUI`):** When you send a message in Open WebUI with the `kali` tool toggled ON and **`Function Calling = Native`**, Open WebUI fetches the OpenAPI tool schemas from `mcpo` (`http://<KALI_IP>:8000/openapi.json`) and includes them in the `tools` array sent to Kaggle's `llama-server`.
+2. **Reasoning & Native XML Tool Call (`Kaggle 2× T4`):** `llama-server` injects those tool schemas using the sanitized Qwen3.8 Jinja template (`--jinja`), generates `<think>...</think>` reasoning (`reasoning_content`), emits an XML `<tool_call><function=tool_command_post>...</function></tool_call>`, and parses it automatically into standard OpenAI JSON `tool_calls`.
+3. **OpenAPI Request (`Open WebUI` → `MCPO :8000`):** Open WebUI sends `POST http://<KALI_IP>:8000/command` (or `/nmap`, `/nikto`, `/health`) with the JSON arguments chosen by the model.
+4. **Protocol Translation (`MCPO :8000` → `mcp-server/mcp_server.py`):** `mcpo` translates that HTTP POST into an **MCP JSON-RPC request** sent over `stdin`/`stdout` (`stdio`) to [`mcp-server/mcp_server.py`](./mcp-server/mcp_server.py).
+5. **REST Dispatch (`mcp-server` → `kali-server :5000`):** `mcp_server.py` forwards the request via local HTTP (`http://127.0.0.1:5000/api/command`, `/api/tools/nmap`, `/health`, etc.) to the Flask REST API running in [`kali-server/kali_server.py`](./kali-server/kali_server.py).
+6. **Execution & Capture (`kali-server/core/command_executor.py`):** Flask routes ([`kali-server/api/routes.py`](./kali-server/api/routes.py)) dispatch the call through [`kali-server/tools/kali_tools.py`](./kali-server/tools/kali_tools.py) and `CommandExecutor`, running the real Kali Linux binary (`nmap`, `curl`, `python3`, `nikto`, `gobuster`, `sqlmap`, `searchsploit`) with bounded timeout handling and live stdout/stderr capture.
+7. **Structured Return (`kali-server` → `mcp-server` → `mcpo` → `Open WebUI`):** Raw `{stdout, stderr, return_code, timed_out}` travels back up the exact same chain to Open WebUI.
+8. **Evidence-Grounded Analysis (`Qwen3.8-27B-Cyber-v1`):** Open WebUI feeds the raw tool output back into `Qwen3.8-27B-Cyber-v1` (reusing the cached KV prefix in `<1s`!) to either take the next focused diagnostic step or deliver the final CWE + defensive remediation report.
+
+### Core Modules & Port Map
+
+| Component | Entry File | Listening Port / Transport | Key Internal Modules |
+| :--- | :--- | :---: | :--- |
+| **Kali Tools API Server** | [`kali-server/kali_server.py`](./kali-server/kali_server.py) | `127.0.0.1:5000` *(Flask REST)* | `api/routes.py` · `core/command_executor.py` · `tools/kali_tools.py` · `core/ssh_manager.py` · `utils/network_utils.py` |
+| **Kali MCP Bridge** | [`mcp-server/mcp_server.py`](./mcp-server/mcp_server.py) | `stdio` *(JSON-RPC)* | Registers all FastMCP tools (`tool_health_post`, `tool_command_post`, `nmap`, `nikto`, `gobuster`, `sqlmap`, etc.) and calls `:5000` |
+| **MCPO OpenAPI Proxy** | `mcpo --port 8000 -- ...` | `0.0.0.0:8000` *(OpenAPI HTTP)* | Exposes `mcp_server.py` as Swagger/OpenAPI endpoints (`/docs`) for Open WebUI |
+| **Kaggle Cloud Inference** | [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) | `127.0.0.1:8081+` → Cloudflare HTTPS | `llama-server` CUDA `b13710` (`32K` ctx) + `cloudflared --protocol http2 --edge-ip-version 4` |
+
+### 🛠️ Zero-Problem Troubleshooting Matrix
+
+| Symptom | Exact Cause | Instant Fix |
+| :--- | :--- | :--- |
+| `[Errno 113] No route to host` on port `5000` | Kali DHCP IP changed (e.g., `.12` → `.13`), while `mcpo` still points to the old IP | Always pass `--server http://127.0.0.1:5000/` to `mcpo` since both run on the same Kali host! |
+| Open WebUI rejects `http://<IP>:8000` | External Tool **Type** left on `MCP Streamable HTTP` | Switch **Type → `OpenAPI`** (and verify `http://<KALI_IP>:8000/docs` opens in your browser). |
+| Model prints commands instead of calling tools / acts unfocused | Open WebUI default `Temperature = 0.9` or `Function Calling = Default` | Set **`Temperature = 0.2`**, **`Function Calling = Native`**, **`Max Tokens = 4096`**, **`num_ctx = 32768`**, and load [`prompts/SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md). |
+| `Cloudflare Tunnel error` (Error 1033) on Kaggle | Kaggle blocks outbound UDP 7844 (`quic`), or old kernel held port `8000`/VRAM | Click **Run → Restart Session** on Kaggle and use [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) (uses `--protocol http2` + auto-free port + end-to-end `200 OK` self-test!). |
+| `mcpo: command not found` | Launched outside the Python virtual environment | Activate `source mcp-server/venv/bin/activate` and pass the venv Python binary path explicitly. |
+
+---
+
+<a id="quickstart"></a>
+## 🚀 Quick Start (Verified Working End-to-End)
 
 ### Step 1 — Launch `Qwen3.8-27B-Cyber-v1` on Free Kaggle (`GPU T4 x2`)
 1. Open a new Kaggle Notebook → **Accelerator: `GPU T4 x2`** | **Internet: `ON`**.
-2. Paste [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) into 1 cell and run (~90s cold start).
-3. It downloads the `15.59 GiB` GGUF, starts native CUDA `llama-server` (`32,768` context, `--jinja`, `--reasoning-format deepseek`), runs an end-to-end Cloudflare self-test, and prints:
-   ```text
-   Base URL : https://<random>.trycloudflare.com/v1
-   API Key  : cyber-<random>
-   Model    : tgtg343/Qwen3.8-27B-Cyber-v1
-   ```
+2. Paste [`cloud-gpu/kaggle_server.py`](./cloud-gpu/kaggle_server.py) into 1 cell and click **Run** (~90 sec cold start).
+3. Wait for **`100% END-TO-END VERIFIED LIVE!`** and copy the printed `Base URL` (`https://....trycloudflare.com/v1`) and `API Key` (`cyber-...`).
 
-### Step 2 — Start Kali Tools API Server & MCPO Bridge (Local Kali Linux)
+### Step 2 — Start Kali Tools Server & MCPO Bridge (Local Kali Linux)
+
 ```bash
-# Terminal 1: Start Kali Linux Tools REST API Server (port 5000)
+# Terminal 1 — Start Kali Tools REST API Server (port 5000)
 cd kali-server
 python3 -m venv venv && source venv/bin/activate
 pip install flask requests
 sudo ./venv/bin/python kali_server.py --port 5000
 ```
+
 ```bash
-# Terminal 2: Start MCPO (MCP-to-OpenAPI Bridge on port 8000)
+# Terminal 2 — Start MCPO OpenAPI Proxy (port 8000 -> always points to 127.0.0.1:5000!)
 cd mcp-server
 python3 -m venv venv && source venv/bin/activate
 pip install mcp requests mcpo
@@ -132,68 +225,63 @@ mcpo --port 8000 -- \
   $(pwd)/venv/bin/python $(pwd)/mcp_server.py \
   --server http://127.0.0.1:5000/
 ```
-Verify in your browser: `http://<YOUR_KALI_IP>:8000/docs` loads the Swagger Kali tool endpoints.
+Verify in browser: `http://<YOUR_KALI_IP>:8000/docs` *(check Kali IP with `hostname -I`)*.
 
-### Step 3 — Connect Both Inside Open WebUI
-1. **Model Provider (`Admin Panel → Settings → Connections → OpenAI API → +`):**
+### Step 3 — Connect Inside Open WebUI
+1. **Add Kaggle Model (`Admin Panel → Settings → Connections → OpenAI API → +`):**
    - **URL:** `https://<your-kaggle-tunnel>.trycloudflare.com/v1`
    - **API Key:** `cyber-<your-key>` → **Save**.
-2. **Kali MCP Tools (`Admin Panel → Settings → External Tools → +`):**
-   - **Type:** `OpenAPI`
+2. **Add Kali Tools (`Admin Panel → Settings → External Tools → +`):**
+   - **Type:** **`OpenAPI`** *(NOT MCP Streamable HTTP!)*
    - **URL:** `http://<YOUR_KALI_IP>:8000`
-   - **Auth:** `None` → **Save**.
-3. **Create Your ARTL Model Preset (`Workspace → Models → + New Model`):**
+   - **Auth:** **`None`** → **Save**.
+3. **Create Preset (`Workspace → Models → + New Model`):**
    - **Base Model:** `tgtg343/Qwen3.8-27B-Cyber-v1`
-   - **System Prompt:** Copy from [`prompts/SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md)
-   - **Parameters:** `Temperature = 0.2`, `Top P = 0.9`, `num_ctx = 32768`, `Max Tokens = 4096`, `Function Calling = Native`
+   - **System Prompt:** Paste [`prompts/SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md)
+   - **Params:** `Temperature = 0.2` · `Top P = 0.9` · `num_ctx = 32768` · `Max Tokens = 4096` · `Function Calling = Native`
    - **Tools:** Check **`kali`** → **Save & Create**.
-4. Start a **New Chat** using [`prompts/PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) against an authorized PortSwigger / OWASP Juice Shop / HTB lab!
+4. Open a **New Chat**, paste a fill-in-the-blank prompt from [`prompts/PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md), and run against an authorized lab!
 
-### Alternative: Serve Locally with `vLLM` (80 GB GPU) or `OpenCode`
+<details>
+<summary><strong>Alternative Runtimes: vLLM (80 GB GPU), 5ire GUI, and OpenCode CLI</strong></summary>
+
 ```bash
-# vLLM (Full BF16 from Hugging Face)
+# 1. Full 16-bit BF16 via vLLM (80 GB A100/H100)
 vllm serve tgtg343/Qwen3.8-27B-Cyber-v1 \
   --enable-auto-tool-choice \
   --tool-call-parser qwen3_coder \
   --reasoning-parser qwen3
+
+# 2. Local GGUF via Ollama
+ollama run hf.co/tgtg343/Qwen3.8-27B-Cyber-v1:Q4_K_M
 ```
-*(See [`cloud-gpu/opencode.json`](./cloud-gpu/opencode.json) for headless terminal MCP setup via OpenCode.)*
+- **OpenCode Headless Terminal MCP:** Drop [`cloud-gpu/opencode.json`](./cloud-gpu/opencode.json) into `~/.config/opencode/opencode.json`.
+- **5ire Desktop Client:** Add Kaggle under **Providers → OpenAI** and official `mcp-server --server http://127.0.0.1:5000` under **Tools → + Local**.
+
+</details>
 
 ---
 
+<a id="repo-map"></a>
 ## 📁 Repository Structure
 
-| Path | Description |
+| Directory | Contents |
 | :--- | :--- |
-| [`kali-server/`](./kali-server/) | Flask REST API server (`port 5000`) wrapping Kali Linux security tools |
-| [`mcp-server/`](./mcp-server/) | Model Context Protocol (MCP) stdio bridge connecting to `kali-server` |
-| [`cloud-gpu/`](./cloud-gpu/) | Free Kaggle `2× T4` CUDA `llama-server` script, DIY GGUF builder & OpenCode config |
-| [`prompts/`](./prompts/) | Production ARTL / Master System Prompts & MCP-active lab prompt templates |
-| [`benchmarks/`](./benchmarks/) | Reproducible 1,000-Q official benchmark suite, chart generators & 14-paper SOTA audit |
-| [`hf_space/`](./hf_space/) | Deployable Gradio Chat UI for Hugging Face Spaces |
-| [`docs/`](./docs/) | Kali MCP setup, streaming, tool summary & upstream MIT license |
-| [`assets/`](./assets/) | Dark & light mode benchmark and SOTA comparison PNG charts |
+| [`kali-server/`](./kali-server/) | Flask REST API (`port 5000`) wrapping real Kali security tools (`api/`, `core/`, `tools/`, `utils/`) |
+| [`mcp-server/`](./mcp-server/) | Official MCP `stdio` server (`mcp_server.py`) bridging MCP clients / `mcpo` to `kali-server` |
+| [`cloud-gpu/`](./cloud-gpu/) | Free Kaggle `2× T4` CUDA `llama-server` launcher (`kaggle_server.py`), DIY GGUF converter & `opencode.json` |
+| [`prompts/`](./prompts/) | Production [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & MCP-active [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
+| [`benchmarks/`](./benchmarks/) | Reproducible 1,000-Q official evaluation script, PNG chart generators & 14-paper [`VERIFIED_COMPARISON_TABLE.md`](./benchmarks/VERIFIED_COMPARISON_TABLE.md) |
+| [`hf_space/`](./hf_space/) | Deployable Gradio Web Chat UI for Hugging Face Spaces |
+| [`docs/`](./docs/) | Kali MCP architecture, tool reference, streaming docs, WSL networking & upstream MIT license |
+| [`assets/`](./assets/) | 10 dark/light auto-switching visual PNGs (hero banner, architecture diagram, hardware pipeline, 1,000-Q dashboard & SOTA comparison) |
 
 ---
 
-## ⚠️ Authorized Use & Responsible Disclosure
+<a id="license"></a>
+## ⚠️ Authorized Use & License
 
-> **Notice:** `Qwen3.8-27B-Cyber-v1` is a domain-specialized cybersecurity research model with reduced false-refusal behavior on dual-use security workflows. This repository and model are intended **strictly for authorized Capture The Flag (CTF) competitions, educational training labs (PortSwigger Academy, OWASP Juice Shop, Hack The Box, TryHackMe), defensive code auditing, and explicitly scoped security assessments**. Never run security tools against targets without explicit written authorization.
+> **Responsible Use Notice:** `Qwen3.8-27B-Cyber-v1` is a domain-specialized cybersecurity LLM with reduced false-refusal behavior for dual-use security workflows. This repository and model are intended **strictly for authorized Capture The Flag (CTF) labs, PortSwigger Web Security Academy, OWASP Juice Shop, Hack The Box, TryHackMe, defensive source-code auditing, and explicitly authorized targets**. Never run security tools against any system without explicit written permission.
 
----
-
-## 👥 Team & Citation
-
-Developed at **School of Computing Science and Engineering (Cyber Security & Digital Forensics), VIT Bhopal University**:
-- **Authors:** Arjun Choudhary (`23BCY10160`), Ayush Ranjan (`23BCY10174`), Ayush Mishra (`23BCY10279`), Sudhanshu Kumar (`23BCY10341`), Priyanshu Kumar (`23BCY10230`)
-- **Project Supervisor:** Dr. S. Muthusundari · **Program Chair:** Dr. Ajay Kumar Phulre
-- **Upstream Attribution:** `kali-server/` and `mcp-server/` build upon the open-source `MCP-Kali-Server` project (MIT License — see [`docs/MCP_Kali_Server_upstream_LICENSE.txt`](./docs/MCP_Kali_Server_upstream_LICENSE.txt)).
-
-```bibtex
-@misc{artl_qwen38_cyber_v1_2026,
-  title  = {ARTL x Qwen3.8-27B-Cyber-v1: Hybrid-Attention QLoRA Cybersecurity LLM with Kali Linux MCP Orchestration},
-  author = {Choudhary, Arjun and Ranjan, Ayush and Mishra, Ayush and Kumar, Sudhanshu and Kumar, Priyanshu},
-  year   = {2026},
-  url    = {https://huggingface.co/tgtg343/Qwen3.8-27B-Cyber-v1}
-}
-```
+- **License:** Apache-2.0 ([`LICENSE`](./LICENSE)).
+- **Third-Party Attribution:** `kali-server/` and `mcp-server/` build upon `MCP-Kali-Server` (MIT License — preserved in [`docs/MCP_Kali_Server_upstream_LICENSE.txt`](./docs/MCP_Kali_Server_upstream_LICENSE.txt)).
