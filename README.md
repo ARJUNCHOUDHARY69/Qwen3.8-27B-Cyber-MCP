@@ -81,6 +81,7 @@ python3 training/train_qlora_a100.py
 python3 training/test_model.py
 ```
 
+- **All-in-One Walkthrough Notebook:** [`notebooks/Qwen3.8_27B_Cyber_v1_Full_Pipeline.ipynb`](./notebooks/Qwen3.8_27B_Cyber_v1_Full_Pipeline.ipynb) *(all 7 stages combined in 1 `.ipynb` for easy review & demos!)*
 - **Training Scripts:** [`training/build_dataset_8k.py`](./training/build_dataset_8k.py) · [`training/train_qlora_a100.py`](./training/train_qlora_a100.py) · [`training/test_model.py`](./training/test_model.py)
 - **GGUF Quantization (`Q4_K_M`, `15.59 GiB`):** Built from the merged BF16 checkpoint via [`cloud-gpu/kaggle_diy_gguf_q4km.py`](./cloud-gpu/kaggle_diy_gguf_q4km.py).
 
@@ -202,6 +203,7 @@ mcpo --port 8000 -- $(pwd)/venv/bin/python $(pwd)/mcp_server.py --server http://
 | Path | Description |
 | :--- | :--- |
 | [`MCP-Kali-Server.zip`](./MCP-Kali-Server.zip) | Complete Kali MCP Server bundle (`kali-server/`, `mcp-server/`, `requirements*.txt`, `tests/`, `docs/`) |
+| [`notebooks/`](./notebooks/) | All-in-one [`Qwen3.8_27B_Cyber_v1_Full_Pipeline.ipynb`](./notebooks/Qwen3.8_27B_Cyber_v1_Full_Pipeline.ipynb) combining training, eval, GGUF & Kaggle MCP server |
 | [`training/`](./training/) | End-to-end 8k dataset builder, A100-80GB QLoRA trainer & post-training test scripts |
 | [`cloud-gpu/`](./cloud-gpu/) | Free Kaggle `2× T4` `llama-server` script ([`kaggle_server.py`](./cloud-gpu/kaggle_server.py)), GGUF builder & `opencode.json` |
 | [`prompts/`](./prompts/) | [`SYSTEM_PROMPT_MASTER.md`](./prompts/SYSTEM_PROMPT_MASTER.md) & [`PROMPT_TEMPLATES.md`](./prompts/PROMPT_TEMPLATES.md) |
